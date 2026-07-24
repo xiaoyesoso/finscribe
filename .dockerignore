@@ -1,0 +1,52 @@
+# Git
+.git
+.gitignore
+
+# Documentation & specs (not needed in the image)
+doc/
+openspec/
+.trae/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+*.so
+*.egg-info/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Secrets
+.env
+
+# Generated data (mounted as volumes instead)
+data/financial_statements/
+data/financial_ratios/
+data/final_output/
+data/analyze_agent_outputs/
+data/compare_company_report_outputs/
+
+# Docker files (not needed inside the image)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test scripts
+test_api.py
+diagnose_cli.py

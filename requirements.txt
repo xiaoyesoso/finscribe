@@ -1,0 +1,12 @@
+claude-agent-sdk
+anyio
+akshare
+pandas
+numpy
+matplotlib
+python-dotenv
+requests
+fastapi
+uvicorn[standard]
+websockets
+jinja2

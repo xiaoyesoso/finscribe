@@ -1,0 +1,59 @@
+# 敏感文件
+.env
+
+# 项目特定目录（不上传 GitHub）
+.trae/
+extra_doc/
+openspec/
+doc/
+
+# Agent 运行时生成的临时脚本（非项目代码）
+batch_calculate_ratios.py
+calculate_all.py
+calculate_all_ratios.py
+create_profit_chart.py
+execute_charts.py
+generate_charts.py
+run_visualization.py
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 虚拟环境
+venv/
+.venv/
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 数据文件
+data/financial_statements/
+data/financial_ratios/
+data/report/
+data/final_output/
+data/analyze_agent_outputs/
+data/compare_company_report_outputs/

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Research Report Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo" data-i18n="title">金融研报生成助手</h1>
+                <p class="subtitle" data-i18n="subtitle">AI 驱动的金融研报自动生成</p>
+            </div>
+            <div class="header-right">
+                <!-- Language switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="zh">中文</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <!-- Status badge -->
+                <div id="statusBadge" class="status-badge">
+                    <span class="status-dot idle"></span>
+                    <span class="status-text" data-i18n="status_idle">空闲</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <main class="main">
+            <!-- Left: Config panel -->
+            <section class="panel config-panel">
+                <h2 data-i18n="config_title">研报配置</h2>
+                <div class="form-group">
+                    <label for="companyName" data-i18n="company_name">公司名称</label>
+                    <input type="text" id="companyName" value="青岛啤酒" data-i18n-ph="company_name_ph">
+                </div>
+                <div class="form-group">
+                    <label for="stockCode" data-i18n="stock_code">股票代码</label>
+                    <input type="text" id="stockCode" value="SH600600" data-i18n-ph="stock_code_ph">
+                </div>
+                <div class="form-group">
+                    <label for="analysisYears" data-i18n="analysis_years">分析年份</label>
+                    <input type="text" id="analysisYears" value="2023,2024,2025" data-i18n-ph="analysis_years_ph">
+                </div>
+                <div class="form-group">
+                    <label for="customQuery" data-i18n="custom_query">自定义查询（可选）</label>
+                    <textarea id="customQuery" rows="3" data-i18n-ph="custom_query_ph"></textarea>
+                </div>
+                <button id="startBtn" class="btn-primary" data-i18n="start_research">开始生成</button>
+                <button id="stopBtn" class="btn-secondary" disabled data-i18n="stop">停止</button>
+            </section>
+
+            <!-- Center: Progress panel -->
+            <section class="panel progress-panel">
+                <h2 data-i18n="agent_activity">Agent 活动</h2>
+                <div id="progressLog" class="progress-log">
+                    <div class="log-empty" data-i18n="log_empty">等待任务启动...</div>
+                </div>
+            </section>
+
+            <!-- Right: Report panel -->
+            <section class="panel report-panel">
+                <div class="report-header">
+                    <h2 data-i18n="report_title">研究报告</h2>
+                    <div class="report-actions">
+                        <select id="reportSelector" class="report-selector" disabled>
+                            <option value="" data-i18n="select_report">选择报告...</option>
+                        </select>
+                        <button id="downloadBtn" class="btn-secondary" disabled data-i18n="download">下载</button>
+                    </div>
+                </div>
+                <div id="reportContent" class="report-content">
+                    <div class="report-empty" data-i18n="report_empty">报告将在生成完成后显示在此处。</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

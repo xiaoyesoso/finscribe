@@ -1,0 +1,30 @@
+services:
+  financial-research:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: financial-research-assistant
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist generated data across container restarts
+      - ./data:/app/data
+      # Mount .env for API keys (read-only)
+      - ./.env:/app/.env:ro
+    environment:
+      # Pass through API keys from host .env file
+      - API_KEY=${API_KEY:-}
+      - BASE_URL=${BASE_URL:-}
+      - FLASH_LLM_MODEL=${FLASH_LLM_MODEL:-}
+      - PRO_LLM_MODEL=${PRO_LLM_MODEL:-}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-}
+      - RERANKER_MODEL=${RERANKER_MODEL:-}
+      # Server config
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 15s
+      retries: 3

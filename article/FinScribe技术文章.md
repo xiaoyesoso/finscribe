@@ -20,7 +20,7 @@ qwen3-max 给了 256K 的上下文窗口，听着挺大。但你知道一家公�
 
 于是有了 FinScribe 这个项目。
 
-![FinScribe 整体架构](images/architecture.svg)
+![FinScribe 整体架构](https://raw.githubusercontent.com/xiaoyesoso/finscribe/main/article/images/architecture.png)
 
 今天这篇文章，我就来拆解一下 FinScribe 是怎么搭建的，从架构设计到代码实现，踩了什么坑，最后效果怎么样。
 
@@ -58,7 +58,7 @@ print(f"行数: {len(df)}, 列数: {len(df.columns)}")
 
 Claude Agent SDK 继承了 Claude Code 的五级渐进式上下文压缩策略。这五级按破坏力递增，只有在低级别无法满足需求时才会触发更高级别的压缩。
 
-![五级上下文压缩策略](images/compression.svg)
+![五级上下文压缩策略](https://raw.githubusercontent.com/xiaoyesoso/finscribe/main/article/images/compression.png)
 
 我用大白话给你解释一下每一级在干什么。
 
@@ -158,7 +158,7 @@ MCP 工具解决的是「怎么拿到数据」的问题，但研报生成的完�
 
 Claude Code 官方的做法是 Skills 机制。
 
-![Agent Loop 与 Skills 协作](images/agent_loop.svg)
+![Agent Loop 与 Skills 协作](https://raw.githubusercontent.com/xiaoyesoso/finscribe/main/article/images/agent_loop.png)
 
 Skills 采用渐进式加载，Agent 平时不需要看到 Skill 的完整内容，只有在需要执行某个任务时，对应的 Skill 才会被动态载入上下文。这就好比你有一柜子的操作手册，平时柜门关着不占桌面空间，需要哪本就拿哪本。
 

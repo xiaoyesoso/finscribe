@@ -84,9 +84,9 @@ Financial_Research_Report_Assistant/
 │   ├── financial_ratios/      # Calculated ratio CSVs
 │   ├── report/                # Interim reports (competitors.json etc.)
 │   └── final_output/          # Final research reports (.md)
-├── article/                   # Technical article (Markdown + SVG diagrams)
+├── article/                   # Technical article (Markdown + PNG diagrams)
 │   ├── FinScribe技术文章.md    # WeChat public account article
-│   └── images/                # SVG architecture diagrams
+│   └── images/                # PNG architecture diagrams (+ SVG sources)
 ├── doc/                       # Reference materials (gitignored)
 ├── extra_doc/                 # Additional reference articles (gitignored)
 └── openspec/                  # OpenSpec spec-driven development (gitignored)

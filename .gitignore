@@ -49,6 +49,12 @@ ENV/
 .vscode/
 *.swp
 *.swo
+.DS_Store
+
+# Node.js (sharp for SVG conversion only)
+node_modules/
+package.json
+package-lock.json
 
 # 数据文件
 data/financial_statements/

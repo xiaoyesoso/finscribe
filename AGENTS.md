@@ -84,6 +84,9 @@ Financial_Research_Report_Assistant/
 │   ├── financial_ratios/      # Calculated ratio CSVs
 │   ├── report/                # Interim reports (competitors.json etc.)
 │   └── final_output/          # Final research reports (.md)
+├── article/                   # Technical article (Markdown + SVG diagrams)
+│   ├── FinScribe技术文章.md    # WeChat public account article
+│   └── images/                # SVG architecture diagrams
 ├── doc/                       # Reference materials (gitignored)
 ├── extra_doc/                 # Additional reference articles (gitignored)
 └── openspec/                  # OpenSpec spec-driven development (gitignored)
@@ -96,7 +99,9 @@ Financial_Research_Report_Assistant/
 
 ## Environment Variables
 
-The `.env` file is loaded by `config.py` via `load_dotenv()`. Configure ONE model backend (uncomment the relevant block). If all blocks are commented out, the inherited environment (e.g. managed by Trae IDE) is used.
+The `.env` file is **optional**. When present, `config.py` loads it via `load_dotenv()` and applies model backend settings via `os.environ` direct assignment. When absent, the inherited environment (e.g. managed by Trae IDE or shell exports) is used as-is.
+
+If you want to configure a specific backend, create `.env` with ONE backend block uncommented:
 
 ```
 # Bocha AI Search (required for web_search MCP tool)

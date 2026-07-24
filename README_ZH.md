@@ -4,6 +4,8 @@
 
 基于 Claude Agent SDK 构建的生产级 AI 金融研报生成服务。通过自然语言驱动 Agent 自主完成财务数据采集、指标计算、可视化分析、同行对标、风险研判和研报组装全流程。
 
+> **技术文章** - 详细拆解 FinScribe 如何用 Claude Agent SDK 替代 LangGraph，包含架构设计、代码实现、财务公式和踩坑记录：[FinScribe 技术文章](./article/FinScribe技术文章.md)
+
 ## 核心特性
 
 - **Agent 自主编排** - Claude Agent SDK 内置五级上下文压缩，不自研状态机，Agent 自主决策工具调用顺序

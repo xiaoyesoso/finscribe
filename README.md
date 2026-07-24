@@ -4,6 +4,8 @@
 
 A production-grade AI financial research report generation service built on Claude Agent SDK. The Agent autonomously completes the entire workflow: financial data collection, metric calculation, visualization, peer comparison, risk assessment, and report assembly - all driven by natural language.
 
+> **Tech Article** - Read the full deep-dive on how FinScribe replaces LangGraph with Claude Agent SDK, including architecture decisions, code walkthroughs, and financial formulas: [FinScribe 技术文章](./article/FinScribe技术文章.md)
+
 ## Key Features
 
 - **Autonomous Agent Orchestration** - Claude Agent SDK with built-in 5-level context compression; no custom state machine needed
